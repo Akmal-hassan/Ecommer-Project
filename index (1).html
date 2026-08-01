@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LUXE - Premium E-Commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar">Free Worldwide Shipping on Orders Over $150 &nbsp;|&nbsp; New Arrivals Every Week &nbsp;|&nbsp; Use Code LUXE20 for 20% Off</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">LUXE<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#products">New Arrivals</a></li>
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="openSearch()">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="nav-btn" onclick="toggleCart()">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><line x1="16" y1="10" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="6"/></svg>
+      Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">x</button>
+  <a href="#categories" onclick="toggleMenu()">Collections</a>
+  <a href="#products" onclick="toggleMenu()">New Arrivals</a>
+  <a href="#featured" onclick="toggleMenu()">Featured</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <div class="hero-tag fade-up fade-up-1">New Season 2026</div>
+    <h1 class="fade-up fade-up-2">
+      Redefine Your<br/><em>Personal</em><br/>Style.
+    </h1>
+    <p class="fade-up fade-up-3">Discover curated collections of premium fashion, accessories, and lifestyle products crafted for the modern connoisseur.</p>
+    <div class="hero-btns fade-up fade-up-4">
+      <a href="#products" class="btn-primary">
+        Shop Now
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#categories" class="btn-secondary">View Collections</a>
+    </div>
+    <div class="hero-stats fade-up fade-up-4">
+      <div>
+        <div class="stat-num">15K+</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Brands</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-overlay"></div>
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=85&auto=format" alt="Hero Fashion"/>
+    <div class="hero-badge">
+      <div class="big">-30%</div>
+      <div class="small">Limited Offer</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>New Arrivals</span><span class="dot">*</span>
+    <span>Free Shipping</span><span class="dot">*</span>
+    <span>Premium Quality</span><span class="dot">*</span>
+    <span>Exclusive Deals</span><span class="dot">*</span>
+    <span>Designer Brands</span><span class="dot">*</span>
+    <span>Limited Edition</span><span class="dot">*</span>
+    <span>New Arrivals</span><span class="dot">*</span>
+    <span>Free Shipping</span><span class="dot">*</span>
+    <span>Premium Quality</span><span class="dot">*</span>
+    <span>Exclusive Deals</span><span class="dot">*</span>
+    <span>Designer Brands</span><span class="dot">*</span>
+    <span>Limited Edition</span><span class="dot">*</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-tag">Shop by Category</div>
+  <div class="products-header" style="margin-bottom:0">
+    <div>
+      <h2 class="section-title">Explore Our <em>Collections</em></h2>
+      <p class="section-sub">Handpicked styles across every category to suit your unique taste and lifestyle.</p>
+    </div>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card">
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=800&q=80&auto=format" alt="Clothing"/>
+      <div class="cat-info"><div class="cat-name">Clothing</div><div class="cat-count">4,200+ Items</div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format" alt="Footwear"/>
+      <div class="cat-info"><div class="cat-name">Footwear</div><div class="cat-count">1,800+ Items</div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80&auto=format" alt="Bags"/>
+      <div class="cat-info"><div class="cat-name">Bags</div><div class="cat-count">950+ Items</div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80&auto=format" alt="Accessories"/>
+      <div class="cat-info"><div class="cat-name">Accessories</div><div class="cat-count">2,100+ Items</div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&q=80&auto=format" alt="Beauty"/>
+      <div class="cat-info"><div class="cat-name">Beauty</div><div class="cat-count">3,400+ Items</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" style="background:var(--bg2); padding-top:80px; padding-bottom:80px;">
+  <div class="products-header">
+    <div>
+      <div class="section-tag">New Arrivals</div>
+      <h2 class="section-title">Trending <em>Right Now</em></h2>
+      <p class="section-sub">Fresh styles landing daily. Be the first to wear what the world will follow.</p>
+    </div>
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="women">Women</button>
+      <button class="filter-tab" data-filter="men">Men</button>
+      <button class="filter-tab" data-filter="accessories">Accessories</button>
+      <button class="filter-tab" data-filter="shoes">Shoes</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+  <div style="text-align:center; margin-top:52px;">
+    <a href="#" class="btn-secondary" style="display:inline-flex">
+      Load More Products
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="margin-left:8px"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FEATURED BANNER -->
+<div class="featured-banner" id="featured">
+  <div class="featured-content">
+    <div class="section-tag" style="margin-bottom:12px">Limited Time Offer</div>
+    <h2>The <em>Weekend</em> Edit Has Arrived</h2>
+    <p>Curated weekend essentials for the modern lifestyle. Elevate your off-duty looks with our editor-approved picks.</p>
+    <div class="countdown-wrap" id="countdown">
+      <div class="cd-block"><div class="cd-num" id="cd-h">00</div><span class="cd-label">Hours</span></div>
+      <div class="cd-block"><div class="cd-num" id="cd-m">00</div><span class="cd-label">Min</span></div>
+      <div class="cd-block"><div class="cd-num" id="cd-s">00</div><span class="cd-label">Sec</span></div>
+    </div>
+    <a href="#products" class="btn-primary">Shop the Edit
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+  <div class="featured-img">
+    <div class="featured-img-overlay"></div>
+    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=900&q=85&auto=format" alt="Featured Collection"/>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div style="text-align:center; margin-bottom:0">
+    <div class="section-tag" style="justify-content:center">Customer Stories</div>
+    <h2 class="section-title" style="text-align:center">What Our <em>Clients</em> Say</h2>
+    <p class="section-sub" style="margin:0 auto; text-align:center">Real reviews from real people who love what they wear.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="quote-icon">"</div>
+      <p class="testimonial-text">Absolutely stunning quality. The packaging alone felt like a luxury gift. The dress I ordered fit perfectly and the material is even better in person.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar"><img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&q=80&auto=format" alt="Sofia"/></div>
+        <div><div class="author-name">Sofia Marchetti</div><div class="author-title">Verified Buyer</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-icon">"</div>
+      <p class="testimonial-text">I have been shopping here for over two years now. The curation is unmatched and delivery is always on time. Truly a premium shopping experience.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format" alt="James"/></div>
+        <div><div class="author-name">James Holden</div><div class="author-title">VIP Member</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-icon">"</div>
+      <p class="testimonial-text">Found pieces here I could not find anywhere else. The editorial curation really shows — everything feels intentional and beautifully designed.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80&auto=format" alt="Amara"/></div>
+        <div><div class="author-name">Amara Ndiaye</div><div class="author-title">Style Blogger</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div class="section-tag" style="justify-content:center; margin-bottom:12px">Stay in the Loop</div>
+  <h2>Get <em>Exclusive</em> Access First</h2>
+  <p>Join 50,000+ style lovers. Be first to know about new drops, sales, and styling tips.</p>
+  <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+    <input type="email" class="newsletter-input" placeholder="Enter your email address" required id="newsletterEmail"/>
+    <button type="submit" class="newsletter-submit">Subscribe</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">LUXE.</span>
+      <p class="footer-desc">Your destination for premium fashion and lifestyle curated from the world's finest brands. Quality, style, and service — always elevated.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.56v14.91A4.54 4.54 0 0119.46 24H4.54A4.54 4.54 0 010 19.47V4.54A4.54 4.54 0 014.54 0h14.92A4.54 4.54 0 0124 4.56zM9 10H6v3h3v8h4v-8h2.77L16 10h-3V8.5c0-.83.17-1 1-1H16V4h-3.18C10.26 4 9 5.23 9 7.68V10z"/></svg>
+        </a>
+        <a href="#" class="social-link">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="#" class="social-link">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Room</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Affiliates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Order Tracking</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 LUXE. All rights reserved. Crafted with care.</div>
+    <div class="payment-methods">
+      <span class="pay-badge">Visa</span>
+      <span class="pay-badge">Mastercard</span>
+      <span class="pay-badge">PayPal</span>
+      <span class="pay-badge">Apple Pay</span>
+      <span class="pay-badge">Stripe</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <svg fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><line x1="16" y1="10" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="6"/></svg>
+      <p>Your cart is empty.<br/>Start shopping to add items.</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cartTotalPrice">$0.00</span>
+    </div>
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg class="toast-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Item added to cart</span>
+</div>
+script src="script.js"></script>
+</body>
+</html>
